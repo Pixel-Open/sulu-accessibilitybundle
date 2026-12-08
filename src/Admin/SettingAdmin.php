@@ -17,9 +17,11 @@ use Sulu\Component\Security\Authorization\SecurityCheckerInterface;
 class SettingAdmin extends Admin
 {
     public const TAB_VIEW = "accessibility.settings";
+
     public const FORM_VIEW = "accessibility.settings.form";
 
     private ViewBuilderFactory $viewBuilderFactory;
+
     private SecurityCheckerInterface $securityChecker;
 
     public function __construct(

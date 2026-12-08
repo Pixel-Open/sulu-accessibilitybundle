@@ -19,12 +19,14 @@ class SettingController extends AbstractController
 
         if ($settings) {
             $accessibilityCookie = false;
-            if ($request->cookies->get("accessibility")) $accessibilityCookie = json_decode($request->cookies->get("accessibility"));
+            if ($request->cookies->get("accessibility")) {
+                $accessibilityCookie = json_decode($request->cookies->get("accessibility"));
+            }
 
             $json['hasSettings'] = true;
             $json['template'] = $this->renderView("@Accessibility/twig/accessibility_content.html.twig", [
                 'settings' => $settings,
-                'accessibilityCookie' => $accessibilityCookie
+                'accessibilityCookie' => $accessibilityCookie,
             ]);
         } else {
             $json['hasSettings'] = false;

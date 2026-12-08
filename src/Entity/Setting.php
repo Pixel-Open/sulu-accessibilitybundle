@@ -17,7 +17,9 @@ class Setting implements AuditableInterface
     use AuditableTrait;
 
     public const RESOURCE_KEY = 'accessibility_settings';
+
     public const FORM_KEY = 'accessibility_settings';
+
     public const SECURITY_CONTEXT = 'accessibility_settings.settings';
 
     #[ORM\Id]
@@ -108,6 +110,8 @@ class Setting implements AuditableInterface
 
     /**
      * Returns an array of enabled features
+     *
+     * @return list<string>
      */
     public function getEnabledFeatures(): array
     {
@@ -134,6 +138,8 @@ class Setting implements AuditableInterface
 
     /**
      * Bulk enable/disable features
+     *
+     * @param array<string, bool|null> $features
      */
     public function setFeaturesState(array $features): self
     {

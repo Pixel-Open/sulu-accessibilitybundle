@@ -31,3 +31,28 @@ To add support for additional languages, create new translation files:
 ```
 src/Resources/translations/admin.{locale}.json
 ```
+## ♿ Simplified accessibility statement
+
+The bundle provides a simplified accessibility statement (RGAA), editable in the admin under
+**Settings > Accessibility statement**. Only mandatory and essential information is asked:
+entity, website URL, RGAA version, audit results, non-accessible content, contact and establishment date.
+The compliance status is computed from the compliance rate (100 % = fully, ≥ 50 % = partially, otherwise non-compliant).
+
+Add the routes to your project:
+
+```yaml
+# config/routes_admin.yaml
+accessibility.declaration_api:
+  type: rest
+  prefix: /admin/api
+  resource: pixel_accessibility.declaration_route_controller
+  name_prefix: accessibility.
+
+# config/routes_website.yaml
+accessibility_declaration:
+  path: /declaration-accessibilite
+  controller: Pixel\AccessibilityBundle\Controller\Website\DeclarationController::declaration
+```
+
+The page renders `@Accessibility/declaration.html.twig`, which extends `base.html.twig`.
+Override it in `templates/bundles/AccessibilityBundle/declaration.html.twig` if needed.

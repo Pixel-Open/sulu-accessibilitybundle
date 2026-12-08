@@ -1,0 +1,86 @@
+{% extends "base.html.twig" %}
+
+{% set status = declaration.complianceStatus %}
+{% set entityName = declaration.entityName %}
+{% set websiteUrl = declaration.websiteUrl %}
+
+{% block content %}
+    <div class="max-w-7xl mx-auto py-10 px-4 sm:px-6 prose">
+        <h1>{{ "accessibility_declaration.title"|trans }}</h1>
+
+        <p>
+            {{ "accessibility_declaration.commitment"|trans({"%entity%": entityName}) }}
+            {% if declaration.multiYearPlanUrl %}
+                {{ "accessibility_declaration.multiYearPlan"|trans }}
+                <a href="{{ declaration.multiYearPlanUrl }}">{{ "accessibility_declaration.multiYearPlanLink"|trans }}</a>.
+            {% endif %}
+        </p>
+        <p>{{ "accessibility_declaration.scope"|trans({"%url%": websiteUrl}) }}</p>
+
+        <h2>{{ "accessibility_declaration.complianceTitle"|trans }}</h2>
+        <p>
+            {{ "accessibility_declaration.compliance"|trans({"%url%": websiteUrl, "%version%": declaration.rgaaVersion}) }}
+            <strong>{{ ("accessibility_declaration.status." ~ status)|trans }}</strong>
+            {%- if declaration.hasAudit %}
+                {{ "accessibility_declaration.complianceReason"|trans }}
+            {%- else %}
+                {{ "accessibility_declaration.noAudit"|trans }}
+            {%- endif %}.
+        </p>
+
+        {% if declaration.hasAudit %}
+            <h3>{{ "accessibility_declaration.resultsTitle"|trans }}</h3>
+            <p>
+                {{ "accessibility_declaration.results"|trans({
+                    "%date%": declaration.auditDate|date("d/m/Y"),
+                    "%auditor%": declaration.auditor ?: entityName,
+                    "%rate%": declaration.complianceRate|number_format(2, ",", " "),
+                }) }}
+            </p>
+        {% endif %}
+
+        {% if declaration.nonCompliantContents or declaration.disproportionateBurden or declaration.exemptContents %}
+            <h2>{{ "accessibility_declaration.contentsTitle"|trans }}</h2>
+            {% if declaration.nonCompliantContents %}
+                <h3>{{ "accessibility_declaration.nonCompliantContents"|trans }}</h3>
+                {{ declaration.nonCompliantContents|raw }}
+            {% endif %}
+            {% if declaration.disproportionateBurden %}
+                <h3>{{ "accessibility_declaration.disproportionateBurden"|trans }}</h3>
+                {{ declaration.disproportionateBurden|raw }}
+            {% endif %}
+            {% if declaration.exemptContents %}
+                <h3>{{ "accessibility_declaration.exemptContents"|trans }}</h3>
+                {{ declaration.exemptContents|raw }}
+            {% endif %}
+        {% endif %}
+
+        <h2>{{ "accessibility_declaration.establishmentTitle"|trans }}</h2>
+        {% if declaration.declarationDate %}
+            <p>{{ "accessibility_declaration.establishment"|trans({"%date%": declaration.declarationDate|date("d/m/Y")}) }}</p>
+        {% endif %}
+        {% if declaration.technologies %}
+            <p>{{ "accessibility_declaration.technologies"|trans }} : {{ declaration.technologies }}</p>
+        {% endif %}
+
+        <h2>{{ "accessibility_declaration.feedbackTitle"|trans }}</h2>
+        <p>{{ "accessibility_declaration.feedback"|trans({"%entity%": entityName}) }}</p>
+        <ul>
+            {% if declaration.contactEmail %}
+                <li>{{ "accessibility_declaration.contactEmail"|trans }} : <a href="mailto:{{ declaration.contactEmail }}">{{ declaration.contactEmail }}</a></li>
+            {% endif %}
+            {% if declaration.contactFormUrl %}
+                <li><a href="{{ declaration.contactFormUrl }}">{{ "accessibility_declaration.contactForm"|trans }}</a></li>
+            {% endif %}
+        </ul>
+
+        <h2>{{ "accessibility_declaration.remediesTitle"|trans }}</h2>
+        <p>{{ "accessibility_declaration.remedies"|trans }}</p>
+        <ul>
+            <li>{{ "accessibility_declaration.remedies.online"|trans }} <a href="https://formulaire.defenseurdesdroits.fr/">https://formulaire.defenseurdesdroits.fr/</a></li>
+            <li>{{ "accessibility_declaration.remedies.delegate"|trans }} <a href="https://www.defenseurdesdroits.fr/carte-des-delegues">https://www.defenseurdesdroits.fr/carte-des-delegues</a></li>
+            <li>{{ "accessibility_declaration.remedies.phone"|trans }}</li>
+            <li>{{ "accessibility_declaration.remedies.mail"|trans }}</li>
+        </ul>
+    </div>
+{% endblock %}

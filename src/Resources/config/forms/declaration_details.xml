@@ -1,0 +1,148 @@
+<?xml version="1.0" ?>
+<form xmlns="http://schemas.sulu.io/template/template"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://schemas.sulu.io/template/template http://schemas.sulu.io/template/form-1.0.xsd"
+>
+    <key>accessibility_declaration</key>
+
+    <properties>
+        <section name="commitment">
+            <meta>
+                <title>accessibility_declaration.section.commitment</title>
+            </meta>
+            <properties>
+                <property name="entityName" type="text_line" mandatory="true" colspan="6">
+                    <meta>
+                        <title>accessibility_declaration.entityName</title>
+                    </meta>
+                </property>
+
+                <property name="websiteUrl" type="url" mandatory="true" colspan="6">
+                    <meta>
+                        <title>accessibility_declaration.websiteUrl</title>
+                    </meta>
+                    <params>
+                        <param name="schemes" type="collection">
+                            <param name="http://"/>
+                            <param name="https://"/>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="multiYearPlanUrl" type="url">
+                    <meta>
+                        <title>accessibility_declaration.multiYearPlanUrl</title>
+                        <info_text>accessibility_declaration.multiYearPlanUrl.info</info_text>
+                    </meta>
+                    <params>
+                        <param name="schemes" type="collection">
+                            <param name="http://"/>
+                            <param name="https://"/>
+                        </param>
+                    </params>
+                </property>
+            </properties>
+        </section>
+
+        <section name="audit">
+            <meta>
+                <title>accessibility_declaration.section.audit</title>
+                <info_text>accessibility_declaration.section.audit.info</info_text>
+            </meta>
+            <properties>
+                <property name="rgaaVersion" type="text_line" mandatory="true" colspan="3">
+                    <meta>
+                        <title>accessibility_declaration.rgaaVersion</title>
+                    </meta>
+                </property>
+
+                <property name="complianceRate" type="number" colspan="3">
+                    <meta>
+                        <title>accessibility_declaration.complianceRate</title>
+                    </meta>
+                    <params>
+                        <param name="min" value="0"/>
+                        <param name="max" value="100"/>
+                        <param name="step" value="0.01"/>
+                    </params>
+                </property>
+
+                <property name="auditDate" type="date" colspan="3">
+                    <meta>
+                        <title>accessibility_declaration.auditDate</title>
+                    </meta>
+                </property>
+
+                <property name="auditor" type="text_line" colspan="3">
+                    <meta>
+                        <title>accessibility_declaration.auditor</title>
+                    </meta>
+                </property>
+
+                <property name="technologies" type="text_line">
+                    <meta>
+                        <title>accessibility_declaration.technologies</title>
+                        <info_text>accessibility_declaration.technologies.info</info_text>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="contents">
+            <meta>
+                <title>accessibility_declaration.section.contents</title>
+            </meta>
+            <properties>
+                <property name="nonCompliantContents" type="text_editor">
+                    <meta>
+                        <title>accessibility_declaration.nonCompliantContents</title>
+                    </meta>
+                </property>
+
+                <property name="disproportionateBurden" type="text_editor">
+                    <meta>
+                        <title>accessibility_declaration.disproportionateBurden</title>
+                    </meta>
+                </property>
+
+                <property name="exemptContents" type="text_editor">
+                    <meta>
+                        <title>accessibility_declaration.exemptContents</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+
+        <section name="contact">
+            <meta>
+                <title>accessibility_declaration.section.contact</title>
+                <info_text>accessibility_declaration.section.contact.info</info_text>
+            </meta>
+            <properties>
+                <property name="contactEmail" type="email" colspan="6">
+                    <meta>
+                        <title>accessibility_declaration.contactEmail</title>
+                    </meta>
+                </property>
+
+                <property name="contactFormUrl" type="url" colspan="6">
+                    <meta>
+                        <title>accessibility_declaration.contactFormUrl</title>
+                    </meta>
+                    <params>
+                        <param name="schemes" type="collection">
+                            <param name="http://"/>
+                            <param name="https://"/>
+                        </param>
+                    </params>
+                </property>
+
+                <property name="declarationDate" type="date" mandatory="true" colspan="6">
+                    <meta>
+                        <title>accessibility_declaration.declarationDate</title>
+                    </meta>
+                </property>
+            </properties>
+        </section>
+    </properties>
+</form>

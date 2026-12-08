@@ -20,7 +20,6 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
  */
 class SettingController extends AbstractRestController implements ClassResourceInterface, SecuredControllerInterface
 {
-
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         ViewHandlerInterface $viewHandler,
@@ -29,19 +28,18 @@ class SettingController extends AbstractRestController implements ClassResourceI
         parent::__construct($viewHandler, $tokenStorage);
     }
 
-
     public function getAction(): Response
     {
         $applicationSetting = $this->entityManager->getRepository(Setting::class)->findOneBy([]) ?? new Setting();
 
-        return $this->handleView($this->view($applicationSetting ?: new Setting()));
+        return $this->handleView($this->view($applicationSetting));
     }
 
     public function putAction(Request $request): Response
     {
         $applicationSetting = $this->entityManager->getRepository(Setting::class)->findOneBy([]);
 
-        if (!$applicationSetting) {
+        if (! $applicationSetting) {
             $applicationSetting = new Setting();
             $this->entityManager->persist($applicationSetting);
         }
@@ -50,13 +48,15 @@ class SettingController extends AbstractRestController implements ClassResourceI
         return $this->handleView($this->view($applicationSetting));
     }
 
+    /**
+     * @param array<string, mixed> $data
+     */
     private function mapDataToEntity(array $data, Setting $setting): void
     {
         $setting->setFontSize($data['fontSize'] ?? null);
         $setting->setContrast($data['contrast'] ?? null);
         $setting->setDyslexiaFont($data['dyslexiaFont'] ?? null);
         $setting->setLineHeight($data['lineHeight'] ?? null);
-
     }
 
     public function getSecurityContext(): string
