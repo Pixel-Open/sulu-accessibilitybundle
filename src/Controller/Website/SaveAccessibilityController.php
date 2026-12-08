@@ -13,6 +13,7 @@ use Symfony\Component\Routing\Attribute\Route;
 class SaveAccessibilityController extends AbstractController
 {
     private const COOKIE_NAME = 'accessibility';
+
     private const COOKIE_EXPIRY_PERIOD = '+1 month';
 
     private const ALLOWED_OPTIONS = ['fontSize', 'contrast', 'dyslexiaFont', 'lineHeight'];
@@ -23,7 +24,9 @@ class SaveAccessibilityController extends AbstractController
         $selectedOptions = $this->extractAccessibilityOptions($request);
         $selectedOptionsJson = json_encode($selectedOptions, JSON_THROW_ON_ERROR);
 
-        $response = new JsonResponse(['selectedOptions' => $selectedOptionsJson]);
+        $response = new JsonResponse([
+            'selectedOptions' => $selectedOptionsJson,
+        ]);
 
         // Clear existing cookie if present
         if ($request->cookies->has(self::COOKIE_NAME)) {
@@ -35,6 +38,9 @@ class SaveAccessibilityController extends AbstractController
         return $response;
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     private function extractAccessibilityOptions(Request $request): array
     {
         $options = [];

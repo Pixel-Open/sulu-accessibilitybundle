@@ -17,12 +17,14 @@ class AccessibilityExtension extends Extension implements PrependExtensionInterf
     use PersistenceExtensionTrait;
 
     private const SULU_ADMIN_EXTENSION = 'sulu_admin';
+
     private const CONFIG_PATH = '/../Resources/config';
+
     private const FORMS_CONFIG_PATH = self::CONFIG_PATH . '/forms';
 
     public function prepend(ContainerBuilder $container): void
     {
-        if (!$container->hasExtension(self::SULU_ADMIN_EXTENSION)) {
+        if (! $container->hasExtension(self::SULU_ADMIN_EXTENSION)) {
             return;
         }
 
@@ -38,6 +40,11 @@ class AccessibilityExtension extends Extension implements PrependExtensionInterf
                     'accessibility_settings' => [
                         'routes' => [
                             'detail' => 'accessibility.get_accessibility-settings',
+                        ],
+                    ],
+                    'accessibility_declaration' => [
+                        'routes' => [
+                            'detail' => 'accessibility.get_accessibility-declaration',
                         ],
                     ],
                 ],
