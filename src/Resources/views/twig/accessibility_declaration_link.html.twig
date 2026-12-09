@@ -1,0 +1,6 @@
+{% set label = "accessibility_declaration.label"|trans({'%status%': ("accessibility_declaration.status." ~ status)|trans}) %}
+{% if hasDeclaration %}
+    <a href="{{ path("accessibility_declaration", {_locale: app.request.locale}) }}"{% if class %} class="{{ class }}"{% endif %}>{{ label }}</a>
+{% else %}
+    <span{% if class %} class="{{ class }}"{% endif %}>{{ label }}</span>
+{% endif %}

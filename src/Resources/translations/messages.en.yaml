@@ -39,3 +39,5 @@ accessibility_declaration.remedies.online: "Write a message to the Défenseur de
 accessibility_declaration.remedies.delegate: "Contact the Défenseur des droits delegate in your region:"
 accessibility_declaration.remedies.phone: "Call +33 9 69 39 00 00"
 accessibility_declaration.remedies.mail: "Send a letter by post (free of charge, no stamp needed): Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07"
+accessibility_declaration.label: "Accessibility: %status%"
+accessibility_declaration.slug: "accessibility-statement"
