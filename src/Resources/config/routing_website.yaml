@@ -1,0 +1,4 @@
+# Localized routes (one per webspace locale, with a translated slug), see Routing\DeclarationRouteLoader
+accessibility_declaration:
+  resource: .
+  type: accessibility_declaration

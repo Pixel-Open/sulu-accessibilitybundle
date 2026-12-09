@@ -50,9 +50,23 @@ accessibility.declaration_api:
 
 # config/routes_website.yaml
 accessibility_declaration:
-  path: /declaration-accessibilite
-  controller: Pixel\AccessibilityBundle\Controller\Website\DeclarationController::declaration
+  resource: "@AccessibilityBundle/Resources/config/routing_website.yaml"
 ```
+
+One route is generated per webspace locale (`accessibility_declaration.fr`, `accessibility_declaration.en`...),
+prefixed with the portal localization and with a translated slug (`/fr/declaration-accessibilite`,
+`/en/accessibility-statement`). On a single-language website, the prefix is empty (`/declaration-accessibilite`).
+The slug comes from the `accessibility_declaration.slug` translation key (`messages` domain): override it in
+your project's `translations/` folder to change it, then clear the cache. Generate the URL with
+`path('accessibility_declaration')`: Symfony picks the route matching the current locale.
 
 The page renders `@Accessibility/declaration.html.twig`, which extends `base.html.twig`.
 Override it in `templates/bundles/AccessibilityBundle/declaration.html.twig` if needed.
+
+To display "Accessibility: <compliance status>" (e.g. in the footer), use the Twig function below.
+It links to the statement page once a statement is saved, otherwise it only displays the label.
+
+```twig
+{{ accessibility_declaration_link() }}
+{{ accessibility_declaration_link('text-white underline') }} {# optional CSS class #}
+```

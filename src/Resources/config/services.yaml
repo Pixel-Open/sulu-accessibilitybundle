@@ -6,8 +6,19 @@ services:
   Pixel\AccessibilityBundle\Controller\Website\:
     resource: "../../Controller/Website"
 
+  Pixel\AccessibilityBundle\Twig\DeclarationExtension:
+    public: false
+    autowire: true
+    tags:
+      - { name: "twig.extension" }
+
   Pixel\AccessibilityBundle\Twig\SettingsExtension:
     public: false
     autowire: true
     tags:
       - {name: "twig.extension"}
+
+
+  Pixel\AccessibilityBundle\Routing\DeclarationRouteLoader:
+    tags:
+      - {name: "routing.loader"}
